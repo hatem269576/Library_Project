@@ -23,9 +23,11 @@ class StoreBookRequest extends FormRequest
             'title' => 'required|string|max:100',
             'author' => 'required|string|max:100',
             'description' => 'required|string',
-            'price'       => 'required|numeric|min:0',
-            'quantity'    => 'required|integer|min:0',
-            'category_id' => 'required|integer|exists:categories,id',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'price'          => 'required|numeric|min:0',
+            'quantity'       => 'required|integer|min:0',
+            'category_ids'   => 'required|array|min:1',
+            'category_ids.*' => 'integer|exists:categories,id',
         ];
     }
 }
