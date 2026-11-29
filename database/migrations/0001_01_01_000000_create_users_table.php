@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('phone')->unique();      //????????
             $table->string('password');
-            $table->string('role');         //  enum??
+            $table->string('role')->default('user');         //  enum??
             $table->string('location');
             $table->rememberToken();
             $table->timestamps();
