@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreBookRequest;
 use App\Models\Book;
 use App\Models\Category;
+use Exception;
 
 class BookController extends Controller
 {
@@ -35,6 +36,29 @@ class BookController extends Controller
         return response()->json([
             'category' => $category->name,
             'books'    => $books,
+        ], 200);
+    }
+
+    public function getBookByTitle(string $title) {
+
+        try {
+            $book = Book::where('title', '=', $title);
+            return response()->json([
+                'book' => $book
+            ], 200);
+        }
+        catch(Exception $ex) {
+            return response()->json([
+                'message' => 'book was not found'
+            ], 404);
+        }
+    }
+
+    public function getAllBooks() {
+
+        $books = Book::all();
+        return response()->json([
+            'books' => $books
         ], 200);
     }
 }

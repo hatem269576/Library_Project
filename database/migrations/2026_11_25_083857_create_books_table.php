@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('author');
             $table->text('description');
             $table->decimal('price');
+            $table->string('image')->nullable();
             $table->integer('quantity');
             $table->foreignId('category_id')->constrained('categories', 'id');
             $table->timestamps();
