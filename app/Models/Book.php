@@ -27,4 +27,9 @@ class Book extends Model
     {
         return $this->belongsToMany(Cart::class);
     }
+
+    public function orders()
+    {
+        return $this->belongsToMany(Order::class);
+    }
 }
