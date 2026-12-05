@@ -25,7 +25,7 @@ class RegisterRequest extends FormRequest
     {
         return [
             'name' => 'required|string|max:50',
-            'phone' => 'required|string|max:20',
+            'phone' => 'required|unique:users,phone|string|max:20',
             'password' => 'required|string|min:8|confirmed',
         ];
     }

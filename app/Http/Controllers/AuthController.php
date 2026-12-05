@@ -20,6 +20,8 @@ class AuthController extends Controller
             'location' => $request->location
         ]);
 
+        $user->cart()->create();
+
         $token=$user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
