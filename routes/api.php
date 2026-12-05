@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 
 use App\Http\Controllers\BookController;
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\OrderController;
 use Illuminate\Http\Request;
@@ -30,3 +31,14 @@ Route::middleware('auth:sanctum')->group(function () {
 
 Route::get('/book/{title}', [BookController::class, 'getBookByTitle']);
 Route::get('/books/all', [BookController::class, 'getAllBooks']);
+
+//cart
+Route::middleware(['auth:sanctum','AuthCustomer'])->group(function(){
+    Route::prefix('cart')->group(function(){
+        Route::get('/', [CartController::class, 'index']);
+        Route::post('/{book_id}', [CartController::class, 'addToCart']);
+        Route::put('/{book_id}', [CartController::class, 'editQuantity']);
+        Route::delete('/{book_id}', [CartController::class, 'removeFromCart']);
+        Route::delete('/', [CartController::class, 'clearCart']);
+    });
+});
