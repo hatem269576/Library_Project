@@ -14,6 +14,6 @@ class Cart extends Model
     public function books()
     {
         return $this->belongsToMany(Book::class, 'cart_items', 'cart_id', 'book_id')
-        ->withPivot('quantity');
+        ->withPivot('quantity','return_date');
     }
 }

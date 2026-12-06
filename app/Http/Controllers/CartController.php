@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\AddToCartRequest;
 use App\Http\Requests\EditCartBookRequest;
+use App\Http\Requests\setReturnDateRequest;
 use App\Models\Book;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -13,7 +14,7 @@ class CartController extends Controller
     public function index()
     {
         $user = Auth::user();
-        $cart = $user->cart()->with('books')->first();
+        $cart = $user->cart()->with('books.categories')->first();
 
         if(!$cart)
         {
@@ -165,6 +166,36 @@ class CartController extends Controller
         
         return response()->json([
             'message' => 'Quantity edited successfully'
+        ], 200);
+    }
+
+    public function setReturnDate(setReturnDateRequest $request,$book_id)
+    {
+        $user = Auth::user();
+        $cart = $user->cart;
+
+        if(!$cart)
+        {
+             return response()->json([
+                'message' => 'Cart not found!'
+            ], 404);
+        }
+
+        $book = $cart->books()->where('book_id',$book_id)->first();
+
+        if(!$book)
+        {
+            return response()->json([
+                'message' => 'Book not found!'
+            ], 404);
+        }
+
+        $cart->books()->updateExistingPivot($book_id,[
+            'return_date' => $request->return_date
+        ]);
+
+        return response()->json([
+            'message' => 'Return date added successfully'
         ], 200);
     }
 }

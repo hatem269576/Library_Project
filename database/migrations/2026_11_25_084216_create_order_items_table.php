@@ -17,6 +17,7 @@ return new class extends Migration
             $table->foreignId('book_id')->constrained('books', 'id');
             $table->integer('quantity');
             $table->date('return_date');
+            $table->decimal('price', 10, 2);
             $table->timestamps();
         });
     }

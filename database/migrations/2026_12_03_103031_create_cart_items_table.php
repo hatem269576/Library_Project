@@ -16,6 +16,7 @@ return new class extends Migration
             $table->foreignId('cart_id')->constrained('carts', 'id')->onDelete('cascade');
             $table->foreignId('book_id')->constrained('books', 'id')->onDelete('cascade');
             $table->integer('quantity');
+            $table->date('return_date')->nullable();
             $table->timestamps();
         });
     }
