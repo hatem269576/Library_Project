@@ -4,8 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\AddToCartRequest;
 use App\Http\Requests\EditCartBookRequest;
-use App\Http\Requests\setReturnDateRequest;
+use App\Http\Requests\SetReturnDateRequest;
 use App\Models\Book;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -13,6 +14,7 @@ class CartController extends Controller
 {
     public function index()
     {
+        /** @var User $user */
         $user = Auth::user();
         $cart = $user->cart()->with('books.categories')->first();
 
@@ -30,6 +32,7 @@ class CartController extends Controller
 
     public function addToCart(AddToCartRequest $request,$book_id)
     {
+        /** @var User $user */
         $user = Auth::user();
         $cart = $user->cart()->firstOrCreate();
         $book = Book::where('id',$book_id)->first();
@@ -80,6 +83,7 @@ class CartController extends Controller
 
     public function removeFromCart($book_id)
     {
+        /** @var User $user */
         $user = Auth::user();
         $cart = $user->cart;
 
@@ -109,6 +113,7 @@ class CartController extends Controller
 
     public function clearCart()
     {
+        /** @var User $user */
         $user = Auth::user();
         $cart = $user->cart;
 
@@ -135,10 +140,18 @@ class CartController extends Controller
 
     public function editQuantity(EditCartBookRequest $request,$book_id)
     {
+        /** @var User $user */
         $user = Auth::user();
         $cart = $user->cart;
         $book = Book::where('id',$book_id)->first();
-        
+
+        if(!$book)
+        {
+            return response()->json([
+                'message' => 'Book not found!'
+            ], 404);
+        }
+
         if(!$cart)
         {
             return response()->json([
@@ -169,8 +182,9 @@ class CartController extends Controller
         ], 200);
     }
 
-    public function setReturnDate(setReturnDateRequest $request,$book_id)
+    public function setReturnDate(SetReturnDateRequest $request,$book_id)
     {
+        /** @var User $user */
         $user = Auth::user();
         $cart = $user->cart;
 

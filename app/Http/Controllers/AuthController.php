@@ -21,6 +21,10 @@ class AuthController extends Controller
         ]);
 
         $user->cart()->create();
+        $user->wallet()->create([
+            'pay_method' => $request->pay_method ?? 'cash',
+            'balance'    => 0,
+        ]);
 
         $token=$user->createToken('auth_token')->plainTextToken;
 
@@ -50,7 +54,9 @@ class AuthController extends Controller
 
     public function logout(Request $request)
     {
-        $request->user()->currentAccessToken()->delete();
+        /** @var User $user */
+        $user = $request->user();
+        $user->currentAccessToken()->delete();
 
         return response()->json([
             'message' => 'Logout Successful'

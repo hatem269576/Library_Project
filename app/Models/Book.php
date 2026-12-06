@@ -25,11 +25,13 @@ class Book extends Model
 
     public function carts()
     {
-        return $this->belongsToMany(Cart::class);
+        return $this->belongsToMany(Cart::class, 'cart_items', 'book_id', 'cart_id')
+            ->withPivot('quantity', 'return_date');
     }
 
     public function orders()
     {
-        return $this->belongsToMany(Order::class);
+        return $this->belongsToMany(Order::class, 'order_items', 'book_id', 'order_id')
+            ->withPivot('quantity', 'return_date', 'price');
     }
 }

@@ -1,0 +1,15 @@
+meta {
+  name: Search Category by Name
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/categories/search/Science
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

@@ -1,0 +1,15 @@
+meta {
+  name: Search Book by Title
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/books/search/a
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

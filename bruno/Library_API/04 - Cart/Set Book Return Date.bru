@@ -1,0 +1,21 @@
+meta {
+  name: Set Book Return Date
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{baseUrl}}/cart/1/return-date
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "return_date": "2026-12-20"
+  }
+}

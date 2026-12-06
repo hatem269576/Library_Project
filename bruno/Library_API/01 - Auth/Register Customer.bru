@@ -1,0 +1,28 @@
+meta {
+  name: Register Customer
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://127.0.0.1:8000/api/register
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "Ahmad",
+    "phone": "0999888777",
+    "password": "password123",
+    "password_confirmation": "password123",
+    "location": "Damascus - Mazzeh",
+    "pay_method": "cash"
+  }
+}
+
+script:post-response {
+  if (res.status === 200 && res.body && res.body.token) {
+    bru.setEnvVar("token", res.body.token);
+  }
+}

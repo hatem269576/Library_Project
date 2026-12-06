@@ -14,9 +14,11 @@ return new class extends Migration
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users', 'id');
-            $table->enum('borrowing_status', ['processing', 'borrowed'])->default('processing');     //??????
+            $table->string('location');
+            $table->enum('pay_method', ['cash', 'card', 'e_wallet'])->default('cash');
+            $table->enum('borrowing_status', ['preparing', 'sent', 'received'])->default('preparing');
             $table->enum('payment_status', ['paid', 'pending'])->default('pending');
-            $table->decimal('total_price');
+            $table->decimal('total_price', 10, 2);
             $table->timestamps();  //created_at
         });
     }

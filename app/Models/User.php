@@ -23,7 +23,8 @@ class User extends Authenticatable
         'name',
         'phone',
         'password',
-        'location'
+        'location',
+        'role',
     ];
 
     /**
@@ -56,5 +57,16 @@ class User extends Authenticatable
     public function cart()
     {
         return $this->hasOne(Cart::class);
+    }
+
+    public function wallet()
+    {
+        return $this->hasOne(Wallet::class);
+    }
+
+    public function favoriteBooks()
+    {
+        return $this->belongsToMany(Book::class, 'favorites', 'user_id', 'book_id')
+            ->withTimestamps();
     }
 }

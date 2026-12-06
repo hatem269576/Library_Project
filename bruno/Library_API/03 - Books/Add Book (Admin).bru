@@ -1,0 +1,26 @@
+meta {
+  name: Add Book (Admin)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/book
+  body: multipartForm
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:multipart-form {
+  title: Clean Code
+  author: Robert C. Martin
+  description: A Handbook of Agile Software Craftsmanship
+  price: 25.00
+  quantity: 5
+  category_ids[0]: 1
+  category_ids[1]: 4
+  ~image: @file()
+}

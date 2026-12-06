@@ -23,7 +23,7 @@ class EditCartBookRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'quantity' => 'nullable|integer|min:1'
+            'quantity' => 'required|integer|min:1'
         ];
     }
 }

@@ -1,0 +1,22 @@
+meta {
+  name: Mark Order Received & Paid (Admin)
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/admin/orders/1
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{adminToken}}
+}
+
+body:json {
+  {
+    "borrowing_status": "received",
+    "payment_status": "paid"
+  }
+}

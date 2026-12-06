@@ -1,0 +1,15 @@
+meta {
+  name: Get Available Books by Category
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/categories/1/books
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}

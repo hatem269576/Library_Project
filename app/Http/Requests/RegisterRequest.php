@@ -27,6 +27,8 @@ class RegisterRequest extends FormRequest
             'name' => 'required|string|max:50',
             'phone' => 'required|unique:users,phone|string|max:20',
             'password' => 'required|string|min:8|confirmed',
+            'location' => 'required|string|max:255',
+            'pay_method' => 'nullable|in:cash,card,e_wallet',
         ];
     }
 }

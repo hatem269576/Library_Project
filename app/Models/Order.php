@@ -6,13 +6,21 @@ use Illuminate\Database\Eloquent\Model;
 
 class Order extends Model
 {
-    protected $fillable = ['user_id', 'total_price','borrowing_status','payment_status',];
+    protected $fillable = [
+        'user_id',
+        'location',
+        'pay_method',
+        'total_price',
+        'borrowing_status',
+        'payment_status',
+    ];
     public function user() {
         return $this->belongsTo(User::class);
     }
 
     public function books()
     {
-      return $this->belongsToMany(Book::class,'order_items','order_id','book_id');  
+        return $this->belongsToMany(Book::class, 'order_items', 'order_id', 'book_id')
+            ->withPivot('quantity', 'return_date', 'price');
     }
 }

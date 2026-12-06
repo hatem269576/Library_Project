@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\AdminWebMiddleware;
 use App\Http\Middleware\AuthCustomer;
 use App\Http\Middleware\CheckRole;
 use Illuminate\Foundation\Application;
@@ -15,8 +16,9 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
-            'CheckRole' => CheckRole::class,
-            'AuthCustomer' => AuthCustomer::class
+            'CheckRole'    => CheckRole::class,
+            'AuthCustomer' => AuthCustomer::class,
+            'admin.web'    => AdminWebMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
