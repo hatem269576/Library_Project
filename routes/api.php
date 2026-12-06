@@ -38,7 +38,10 @@ Route::middleware(['auth:sanctum','AuthCustomer'])->group(function(){
         Route::get('/', [CartController::class, 'index']);
         Route::post('/{book_id}', [CartController::class, 'addToCart']);
         Route::put('/{book_id}', [CartController::class, 'editQuantity']);
+        Route::put('/{book_id}/return-date', [CartController::class, 'setReturnDate']);
         Route::delete('/{book_id}', [CartController::class, 'removeFromCart']);
         Route::delete('/', [CartController::class, 'clearCart']);
     });
+
+    Route::post('/confirmOrder', [OrderController::class, 'confirmOrder']);
 });
