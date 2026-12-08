@@ -69,4 +69,9 @@ class User extends Authenticatable
         return $this->belongsToMany(Book::class, 'favorites', 'user_id', 'book_id')
             ->withTimestamps();
     }
+
+    public function deviceTokens()
+    {
+        return $this->hasMany(DeviceToken::class);
+    }
 }

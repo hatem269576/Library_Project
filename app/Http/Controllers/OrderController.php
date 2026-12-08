@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\NotificationJob;
 use App\Models\Book;
 use App\Models\Order;
 use App\Models\User;
+use App\Notifications\SystemNotification;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -117,6 +119,68 @@ class OrderController extends Controller
             return $order;
         });
 
+        $user_title = 'Order Confirmed';
+
+        if ($order->payment_status === 'paid') 
+        {
+            $user_body = 'Your order #' . $order->id .
+                ' is now being processed. Payment completed successfully.';
+
+            $type = 'order_confirmed_paid';
+        } 
+        
+        else 
+        {
+            $user_body = 'Your order #' . $order->id .
+                ' is now being processed. Payment is pending.';
+
+            $type = 'order_confirmed_pending';
+        }
+
+        $data = [
+            'order_id' => (string) $order->id,
+            'type' => $type,
+        ];
+
+        $user->notify(new SystemNotification(
+            title: $user_title,
+            body: $user_body,
+            data: $data
+        ));
+
+        NotificationJob::dispatch(
+            $user->id,
+            $user_title,
+            $user_body,
+            $data
+        );
+
+        $admin = User::where('role','admin')->first();
+
+        if($admin)
+        {
+            $title = 'New Borrow Order';
+            $body = 'You have received a new order #' . $order->id . '. Please start preparing the items.';
+            $admin_data = [
+                'order_id' => (string) $order->id,
+                'type' => 'new_order'
+            ];
+
+            $admin->notify(new SystemNotification(
+                title: $title,
+                body: $body,
+                data: $admin_data
+            ));
+
+            NotificationJob::dispatch(
+                $admin->id,
+                $title,
+                $body,
+                $admin_data
+            );
+
+        }
+
         return response()->json($order->load('books'), 200);
     }
 
@@ -149,11 +213,45 @@ class OrderController extends Controller
                 return null;
             }
 
-            $newStatus = $validated['borrowing_status'] ?? $order->borrowing_status;
+            $oldStatus = $order->borrowing_status;
+            $newStatus = $validated['borrowing_status'] ?? $oldStatus;
 
-            if ($newStatus === 'preparing' && $order->borrowing_status !== 'preparing') {
+            $oldPaymentStatus = $order->payment_status;
+            $newPaymentStatus = $validated['payment_status'] ?? $oldPaymentStatus;
+
+            if ($newStatus === $oldStatus && isset($validated['borrowing_status'])) {
                 throw ValidationException::withMessages([
-                    'borrowing_status' => 'Cannot revert an order back to preparing after it has been sent.',
+                    'borrowing_status' => 'Order already has this status.',
+                ]);
+            }
+
+            if ($oldStatus === 'preparing' && $newStatus === 'received') {
+                throw ValidationException::withMessages([
+                    'borrowing_status' => 'Order must be sent before it can be received.',
+                ]);
+            }
+
+            if ($oldStatus === 'sent' && $newStatus === 'preparing') {
+                throw ValidationException::withMessages([
+                    'borrowing_status' => 'Cannot revert order to preparing.',
+                ]);
+            }
+
+            if ($oldStatus === 'received' && $newStatus !== 'received') {
+                throw ValidationException::withMessages([
+                    'borrowing_status' => 'Cannot change a received order.',
+                ]);
+            }
+
+            if ($newPaymentStatus === $oldPaymentStatus && isset($validated['payment_status'])) {
+                throw ValidationException::withMessages([
+                    'payment_status' => 'Payment already has this status.',
+                ]);
+            }
+
+            if ($oldPaymentStatus === 'paid' && $newPaymentStatus === 'pending') {
+                throw ValidationException::withMessages([
+                    'payment_status' => 'Cannot revert payment to pending.',
                 ]);
             }
 
@@ -187,6 +285,82 @@ class OrderController extends Controller
                 'message' => 'Order not found!',
             ], 404);
         }
+
+        if($request->has('borrowing_status'))
+        {
+            if($order->borrowing_status === 'sent')
+            {
+                $user = $order->user;
+                $title = 'Order Sent';
+                $body = 'Your order #' . $order->id . ' has been sent.';
+                $data = [
+                    'order_id' => (string) $order->id,
+                    'type' => 'order_sent',
+                ];
+
+                $user->notify(new SystemNotification(
+                    title: $title,
+                    body: $body,
+                    data: $data
+                ));
+
+                NotificationJob::dispatch(
+                    $user->id,
+                    $title,
+                    $body,$data
+                );
+            }
+
+            if($order->borrowing_status === 'received')
+            {
+                $user = $order->user;
+                $title = 'Order received';
+                $body = 'Your order #' . $order->id . ' has been received.';
+                $data = [
+                    'order_id' => (string) $order->id,
+                    'type' => 'order_received',
+                ];
+
+                $user->notify(new SystemNotification(
+                    title: $title,
+                    body: $body,
+                    data: $data
+                ));
+
+                NotificationJob::dispatch(
+                    $user->id,
+                    $title,
+                    $body,$data
+                );
+            }
+        }
+
+        if($request->has('payment_status'))
+        {
+            if($order->payment_status === 'paid')
+            {
+                $user = $order->user;
+                $title = 'Payment Successful';
+                $body = 'Payment for your order #' . $order->id . ' has been completed successfully.';
+                $data = [
+                    'order_id' => (string) $order->id,
+                    'type' => 'payment_paid',
+                ];
+
+                $user->notify(new SystemNotification(
+                    title: $title,
+                    body: $body,
+                    data: $data
+                ));
+
+                NotificationJob::dispatch(
+                    $user->id,
+                    $title,
+                    $body,$data
+                );
+            }
+        }
+        
 
         return response()->json([
             'message' => 'Order updated successfully',
