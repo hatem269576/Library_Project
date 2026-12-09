@@ -1,0 +1,21 @@
+meta {
+  name: Mark As Read
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/notifications/dbd2749d-2052-49f6-ad40-2cf1c25f8460/read
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+  forwardAuthorizationHeader: false
+}

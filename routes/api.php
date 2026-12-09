@@ -4,7 +4,9 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\DeviceTokenController;
 use App\Http\Controllers\FavoriteController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\WalletController;
 use Illuminate\Http\Request;
@@ -36,6 +38,17 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/books/{id}', [BookController::class, 'show'])->whereNumber('id');   //return books with its categories
 
     Route::get('/orders', [OrderController::class, 'getUserOrders']);
+
+    // Notifications
+    Route::get('/notifications', [NotificationController::class, 'index']);
+    Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead']);
+    Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead']);
+
+    // Register FCM device token
+    // Can be tested temporarily with Bruno using a dummy token.
+    // Final integration and real FCM token testing will be done through Flutter.
+
+    Route::post('/device-tokens', [DeviceTokenController::class, 'store']);
 });
 
 // Customer routes (Cart, Checkout, Wallet, Favorites)
