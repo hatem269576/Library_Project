@@ -8,7 +8,6 @@ use App\Http\Controllers\DeviceTokenController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\OrderController;
-use App\Http\Controllers\WalletController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -63,12 +62,6 @@ Route::middleware(['auth:sanctum', 'AuthCustomer'])->group(function () {
     });
 
     Route::post('/confirmOrder', [OrderController::class, 'confirmOrder']);
-
-    Route::prefix('wallet')->group(function () {
-        Route::get('/', [WalletController::class, 'show']);
-        Route::put('/pay-method', [WalletController::class, 'updatePayMethod']);
-        Route::post('/deposit', [WalletController::class, 'deposit']);
-    });
 
     Route::prefix('favorites')->group(function () {
         Route::get('/', [FavoriteController::class, 'index']);

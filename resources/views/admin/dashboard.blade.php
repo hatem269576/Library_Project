@@ -404,9 +404,8 @@
             <span class="nav-left"><span>📦</span><span>Borrow Orders</span></span>
             <span class="badge-soon">Soon</span>
         </a>
-        <a href="#" class="nav-item">
+        <a href="{{ route('admin.wallets') }}" class="nav-item">
             <span class="nav-left"><span>💳</span><span>Payments &amp; Wallets</span></span>
-            <span class="badge-soon">Soon</span>
         </a>
 
         <div class="sidebar-section-title">Extra Features</div>
@@ -414,9 +413,8 @@
             <span class="nav-left"><span>🔔</span><span>Notifications</span></span>
             <span class="badge-soon">Soon</span>
         </a>
-        <a href="#" class="nav-item">
+        <a href="{{ route('admin.reports') }}" class="nav-item">
             <span class="nav-left"><span>📊</span><span>Reports</span></span>
-            <span class="badge-soon">Soon</span>
         </a>
         <a href="#" class="nav-item">
             <span class="nav-left"><span>🌐</span><span>Language (EN / AR)</span></span>

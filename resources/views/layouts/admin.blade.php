@@ -143,9 +143,8 @@
                 <span class="pill">Soon</span>
             @endif
         </a>
-        <a href="#payments" class="nav-link" title="Track user wallets &amp; payment statuses">
+        <a href="{{ route('admin.wallets') }}" class="nav-link">
             <span class="nav-label">💳 Payments &amp; Wallets</span>
-            <span class="pill">Soon</span>
         </a>
 
         <div class="nav-section-title">Extra Features</div>
@@ -153,9 +152,8 @@
             <span class="nav-label">🔔 Notifications</span>
             <span class="pill">Soon</span>
         </a>
-        <a href="#reports" class="nav-link" title="Borrowed books &amp; orders reports by date range">
+        <a href="{{ route('admin.reports') }}" class="nav-link">
             <span class="nav-label">📊 Reports</span>
-            <span class="pill">Soon</span>
         </a>
         <a href="#language" class="nav-link" title="Switch language English / Arabic (LTR / RTL)">
             <span class="nav-label">🌐 Language (EN / AR)</span>

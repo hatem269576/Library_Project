@@ -4,56 +4,32 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class WalletController extends Controller
 {
-    public function show()
+    public function index()
     {
-        /** @var User $user */
-        $user = Auth::user();
-        $wallet = $user->wallet()->firstOrCreate([], [
-            'pay_method' => 'cash',
-            'balance'    => 0,
-        ]);
+        $users = User::with('wallet')
+            ->where('role', 'customer')
+            ->orderBy('name')
+            ->get();
 
-        return response()->json([
-            'wallet' => $wallet,
-        ], 200);
+        $totalUsers = $users->count();
+        $totalBalance = $users->sum(fn (User $user) => (float) ($user->wallet?->balance ?? 0));
+
+        return view('admin.wallets', compact('users', 'totalUsers', 'totalBalance'));
     }
 
-    public function updatePayMethod(Request $request)
-    {
-        $validated = $request->validate([
-            'pay_method' => 'required|in:cash,card,e_wallet',
-        ]);
-
-        /** @var User $user */
-        $user = Auth::user();
-        $wallet = $user->wallet()->firstOrCreate([], [
-            'pay_method' => 'cash',
-            'balance'    => 0,
-        ]);
-
-        $wallet->update(['pay_method' => $validated['pay_method']]);
-
-        return response()->json([
-            'message' => 'Payment method updated successfully',
-            'wallet'  => $wallet,
-        ], 200);
-    }
-
-    public function deposit(Request $request)
+    public function deposit(Request $request, int $user_id)
     {
         $validated = $request->validate([
             'amount' => 'required|numeric|min:1',
         ]);
 
-        /** @var User $user */
-        $user = Auth::user();
+        $user = User::findOrFail($user_id);
 
-        $wallet = DB::transaction(function () use ($user, $validated) {
+        DB::transaction(function () use ($user, $validated) {
             $user->wallet()->firstOrCreate([], [
                 'pay_method' => 'cash',
                 'balance'    => 0,
@@ -61,13 +37,10 @@ class WalletController extends Controller
 
             $lockedWallet = $user->wallet()->lockForUpdate()->first();
             $lockedWallet->increment('balance', $validated['amount']);
-
-            return $lockedWallet->fresh();
         });
 
-        return response()->json([
-            'message' => 'Balance topped up successfully',
-            'wallet'  => $wallet,
-        ], 200);
+        return redirect()
+            ->route('admin.wallets')
+            ->with('success', "Deposited $" . number_format((float) $validated['amount'], 2) . " to {$user->name}'s wallet.");
     }
 }
