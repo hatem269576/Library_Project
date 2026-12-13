@@ -10,22 +10,16 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $books = Book::with('categories')
-            ->where('quantity', '>', 0)
-            ->latest()
-            ->get();
+        $books = Book::with('categories')->latest()->get();
+        $categories = Category::orderBy('name')->get();
+        $preparingOrdersCount = 0; // replace once you have an orders model
+        return view('admin.dashboard', compact('books', 'categories', 'preparingOrdersCount'));
+    }
 
-        $totalBooks = $books->count();
-        $totalCopies = $books->sum('quantity');
-        $totalCategories = Category::count();
-        $pendingOrdersCount = Order::where('borrowing_status', 'preparing')->count();
+    public function create()
+    {
+        $categories = Category::orderBy('name')->get();
 
-        return view('admin.dashboard', compact(
-            'books',
-            'totalBooks',
-            'totalCopies',
-            'totalCategories',
-            'pendingOrdersCount'
-        ));
+        return view('admin.add-book', compact('categories'));
     }
 }

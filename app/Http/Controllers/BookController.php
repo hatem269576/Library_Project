@@ -21,13 +21,11 @@ class BookController extends Controller
         $book = Book::create($data);
         $book->categories()->syncWithoutDetaching($categoryIds);
 
-        return response()->json([
-            'message' => 'book added successfully',
-            'book'    => $book->load('categories'),
-        ], 201);
+        return redirect()->route('admin.dashboard')->with('success', 'Book added successfully.');
     }
 
-    public function getBooksByCategory(int $id) {
+    public function getBooksByCategory(int $id)
+    {
         $category = Category::findOrFail($id);
 
         $books = $category->books()->where('quantity', '>', 0)->get();
@@ -53,7 +51,8 @@ class BookController extends Controller
         ], 200);
     }
 
-    public function getAllBooks() {
+    public function getAllBooks()
+    {
 
         $books = Book::with('categories')->get();
         return response()->json([
