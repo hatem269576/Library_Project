@@ -213,6 +213,29 @@
             color: #ffffff;
         }
 
+        .add-category-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            border: 1px dashed #2563eb;
+            background-color: #ffffff;
+            color: #2563eb;
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .add-category-btn:hover {
+            background-color: #2563eb;
+            color: #ffffff;
+            border-style: solid;
+        }
+
         /* Content */
         .content {
             padding: 24px 28px;
@@ -297,6 +320,217 @@
 
         tbody tr:hover {
             background-color: #f8fafc;
+        }
+
+        .book-row {
+            cursor: pointer;
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 1000;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            border-radius: 14px;
+            width: 100%;
+            max-width: 560px;
+            box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25);
+            overflow: hidden;
+            animation: modalFadeIn 0.16s ease-out;
+        }
+
+        .modal-box.modal-sm {
+            max-width: 400px;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(8px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .modal-header {
+            padding: 16px 22px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-header h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 22px;
+            line-height: 1;
+            color: #64748b;
+            cursor: pointer;
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+
+        .modal-close:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .modal-body {
+            padding: 22px;
+        }
+
+        .book-detail-top {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+
+        .book-detail-cover {
+            width: 100px;
+            height: 132px;
+            border-radius: 10px;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-size: 36px;
+            flex-shrink: 0;
+        }
+
+        .book-detail-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .book-detail-info h4 {
+            font-size: 19px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 4px;
+        }
+
+        .book-detail-author {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 10px;
+        }
+
+        .book-detail-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .price-badge {
+            background-color: #fef3c7;
+            color: #92400e;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+
+        .book-detail-desc-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #64748b;
+            margin-bottom: 6px;
+        }
+
+        .book-detail-desc {
+            font-size: 14px;
+            color: #334155;
+            line-height: 1.6;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px 14px;
+            max-height: 180px;
+            overflow-y: auto;
+        }
+
+        .modal-footer {
+            padding: 14px 22px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            background: #f8fafc;
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 9px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            background: #f1f5f9;
+        }
+
+        .btn-primary {
+            background: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 9px 18px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 14px;
+            background: #f8fafc;
+            outline: none;
+        }
+
+        .modal-input:focus {
+            background: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        .modal-error {
+            color: #dc2626;
+            font-size: 12px;
+            margin-top: 6px;
         }
 
         .cover-box {
@@ -465,6 +699,7 @@
                             {{ $category->name }}
                         </button>
                     @endforeach
+                    <button type="button" id="openAddCategoryBtn" class="add-category-btn" title="Add New Category">+</button>
                 </div>
             </div>
         </header>
@@ -527,6 +762,15 @@
                             @forelse($books as $book)
                                 @php
                                     $bookCategories = $book->categories->pluck('name')->map(fn($c) => strtolower($c))->implode(',');
+                                    $bookPayload = [
+                                        'title'       => $book->title,
+                                        'author'      => $book->author,
+                                        'description' => $book->description ?? 'No description provided.',
+                                        'quantity'    => $book->quantity,
+                                        'price'       => number_format((float) $book->price, 2),
+                                        'image'       => !empty($book->image) ? asset('storage/' . $book->image) : null,
+                                        'categories'  => $book->categories->pluck('name')->values()->all(),
+                                    ];
                                 @endphp
                                 <tr
                                     class="book-row"
@@ -534,6 +778,7 @@
                                     data-author="{{ strtolower($book->author) }}"
                                     data-description="{{ strtolower($book->description ?? '') }}"
                                     data-categories="{{ $bookCategories }}"
+                                    data-book="{{ json_encode($bookPayload) }}"
                                 >
                                     <td>
                                         <div class="cover-box">
@@ -577,6 +822,70 @@
                 </div>
             </div>
         </main>
+    </div>
+
+    <!-- Book Details Modal -->
+    <div id="bookDetailsModal" class="modal-overlay" aria-hidden="true">
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalBookTitle">
+            <div class="modal-header">
+                <h3>Book Details</h3>
+                <button type="button" class="modal-close" data-close-modal="bookDetailsModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="book-detail-top">
+                    <div class="book-detail-cover" id="modalBookCover">📘</div>
+                    <div class="book-detail-info">
+                        <h4 id="modalBookTitle"></h4>
+                        <div class="book-detail-author">by <span id="modalBookAuthor"></span></div>
+                        <div class="book-detail-meta">
+                            <span class="tag-stock" id="modalBookQty"></span>
+                            <span class="price-badge" id="modalBookPrice"></span>
+                        </div>
+                        <div class="tag-list" id="modalBookCategories"></div>
+                    </div>
+                </div>
+                <div class="book-detail-desc-label">Description</div>
+                <div class="book-detail-desc" id="modalBookDescription"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-secondary" data-close-modal="bookDetailsModal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Category Modal -->
+    <div id="addCategoryModal" class="modal-overlay {{ $errors->has('name') ? 'open' : '' }}" aria-hidden="{{ $errors->has('name') ? 'false' : 'true' }}">
+        <div class="modal-box modal-sm" role="dialog" aria-modal="true" aria-labelledby="addCategoryModalTitle">
+            <div class="modal-header">
+                <h3 id="addCategoryModalTitle">Add New Category</h3>
+                <button type="button" class="modal-close" data-close-modal="addCategoryModal">&times;</button>
+            </div>
+            <form method="POST" action="{{ route('admin.categories.store') }}">
+                @csrf
+                <div class="modal-body">
+                    <label for="categoryNameInput" style="display:block; font-size:13px; font-weight:600; color:#334155; margin-bottom:6px;">
+                        Category Name
+                    </label>
+                    <input
+                        id="categoryNameInput"
+                        type="text"
+                        name="name"
+                        class="modal-input"
+                        value="{{ old('name') }}"
+                        placeholder="e.g. Philosophy"
+                        maxlength="100"
+                        required
+                    >
+                    @error('name')
+                        <div class="modal-error">{{ $message }}</div>
+                    @enderror
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" data-close-modal="addCategoryModal">Cancel</button>
+                    <button type="submit" class="btn-primary">Add Category</button>
+                </div>
+            </form>
+        </div>
     </div>
 
     <script>
@@ -632,6 +941,95 @@
                     selectedCategory = btn.dataset.category;
                     filterBooks();
                 });
+            });
+
+            // Book Details Modal
+            const bookModal = document.getElementById('bookDetailsModal');
+            const modalCover = document.getElementById('modalBookCover');
+            const modalTitle = document.getElementById('modalBookTitle');
+            const modalAuthor = document.getElementById('modalBookAuthor');
+            const modalQty = document.getElementById('modalBookQty');
+            const modalPrice = document.getElementById('modalBookPrice');
+            const modalCategories = document.getElementById('modalBookCategories');
+            const modalDescription = document.getElementById('modalBookDescription');
+
+            function openModal(modal) {
+                modal.classList.add('open');
+                modal.setAttribute('aria-hidden', 'false');
+            }
+
+            function closeModal(modal) {
+                modal.classList.remove('open');
+                modal.setAttribute('aria-hidden', 'true');
+            }
+
+            rows.forEach(row => {
+                row.addEventListener('click', () => {
+                    const book = JSON.parse(row.dataset.book || '{}');
+                    modalTitle.textContent = book.title || '';
+                    modalAuthor.textContent = book.author || '';
+                    modalQty.textContent = `${book.quantity ?? 0} in stock`;
+                    modalPrice.textContent = `$${book.price ?? '0.00'}`;
+                    modalDescription.textContent = book.description || 'No description provided.';
+
+                    modalCover.innerHTML = '';
+                    if (book.image) {
+                        const img = document.createElement('img');
+                        img.src = book.image;
+                        img.alt = book.title || 'Book cover';
+                        modalCover.appendChild(img);
+                    } else {
+                        modalCover.textContent = '📘';
+                    }
+
+                    modalCategories.innerHTML = '';
+                    const cats = Array.isArray(book.categories) ? book.categories : [];
+                    if (cats.length > 0) {
+                        cats.forEach(cat => {
+                            const span = document.createElement('span');
+                            span.className = 'tag-category';
+                            span.textContent = cat;
+                            modalCategories.appendChild(span);
+                        });
+                    } else {
+                        const span = document.createElement('span');
+                        span.style.cssText = 'font-size:12px; color:#94a3b8;';
+                        span.textContent = 'Uncategorized';
+                        modalCategories.appendChild(span);
+                    }
+
+                    openModal(bookModal);
+                });
+            });
+
+            // Add Category Modal
+            const addCategoryModal = document.getElementById('addCategoryModal');
+            const openAddCategoryBtn = document.getElementById('openAddCategoryBtn');
+            const categoryNameInput = document.getElementById('categoryNameInput');
+
+            openAddCategoryBtn.addEventListener('click', () => {
+                openModal(addCategoryModal);
+                setTimeout(() => categoryNameInput.focus(), 50);
+            });
+
+            document.querySelectorAll('[data-close-modal]').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const target = document.getElementById(btn.dataset.closeModal);
+                    if (target) closeModal(target);
+                });
+            });
+
+            [bookModal, addCategoryModal].forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) closeModal(modal);
+                });
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeModal(bookModal);
+                    closeModal(addCategoryModal);
+                }
             });
         })();
     </script>
