@@ -8,6 +8,7 @@ use App\Http\Controllers\DeviceTokenController;
 use App\Http\Controllers\FavoriteController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -68,4 +69,7 @@ Route::middleware(['auth:sanctum', 'AuthCustomer'])->group(function () {
         Route::post('/{book_id}', [FavoriteController::class, 'add'])->whereNumber('book_id');
         Route::delete('/{book_id}', [FavoriteController::class, 'remove'])->whereNumber('book_id');
     });
+
+    Route::get('/profile', [ProfileController::class, 'showMyProfile']);
+    Route::post('/profile', [ProfileController::class, 'updateProfile']);
 });

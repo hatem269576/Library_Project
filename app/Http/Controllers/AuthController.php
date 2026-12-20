@@ -20,6 +20,9 @@ class AuthController extends Controller
             'location' => $request->location
         ]);
 
+        $user->profile()->create([
+            'email' => $request->email
+        ]);
         $user->cart()->create();
         $user->wallet()->create([
             'pay_method' => $request->pay_method ?? 'cash',

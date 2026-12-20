@@ -44,4 +44,36 @@ class CategoryController extends Controller
             ->route('admin.dashboard')
             ->with('success', "Category \"{$validated['name']}\" added successfully.");
     }
+
+    public function storeApi($category_name)
+    {
+        $category = Category::where('name',$category_name)->first();
+
+        if($category)
+        {
+            return response()->json([
+                'message' => 'This category already exist!'
+            ], 409);
+        }
+
+        Category::create([
+            'name' => $category_name
+        ]);
+
+         return response()->json([
+            'message' => 'Category added successfully',
+            'category' => $category
+        ], 201);
+    }
+
+    public function destroy($category_id)
+    {
+        $category = Category::findOrFail($category_id);
+        
+        $category->delete();
+
+        return response()->json([
+            'message' => 'category deleted successfully'
+        ], 200);
+    }
 }
