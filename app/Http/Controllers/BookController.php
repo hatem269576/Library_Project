@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreBookRequest;
 use App\Models\Book;
 use App\Models\Category;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class BookController extends Controller
 {
@@ -72,6 +74,52 @@ class BookController extends Controller
 
         return response()->json([
             'book' => $book,
+        ], 200);
+    }
+
+    public function editBook(Request $request,$book_id)
+    {
+        $validated_data = $request->validate([
+            'title' => 'nullable|string|max:100',
+            'author' => 'nullable|string|max:100',
+            'description' => 'nullable|string',
+            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'price' => 'nullable|numeric|min:0',
+            'quantity' => 'nullable|integer|min:0',
+        ]);
+
+        $book = Book::findOrFail($book_id);
+
+        if($request->hasFile('image'))
+        {
+            $validated_data['image'] = $request->file('image')->store('books_photos', 'public');
+
+            if($book->image)
+            {       
+                Storage::disk('public')->delete($book->image);
+            }
+
+            $book->image = $validated_data['image'];
+        }
+        
+        $book->fill($validated_data);
+
+        $book->save();
+
+        return response()->json([
+            'message' => 'Book updated successfully.',
+            'book' => $book
+        ], 200);
+    }
+
+    public function destroy($book_id)
+    {
+        $book = Book::with('categories')->findOrFail($book_id);
+        
+        $book->delete();
+
+        return response()->json([
+            'message' => 'Book deleted successfully'
         ], 200);
     }
 }

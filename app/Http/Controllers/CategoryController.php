@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
@@ -28,6 +29,38 @@ class CategoryController extends Controller
 
         return response()->json([
             'categories' => $categories,
+        ], 200);
+    }
+
+    public function store($category_name)
+    {
+        $category = Category::where('name',$category_name)->first();
+
+        if($category)
+        {
+            return response()->json([
+                'message' => 'This category already exist!'
+            ], 409);
+        }
+
+        Category::create([
+            'name' => $category_name
+        ]);
+
+         return response()->json([
+            'message' => 'Category added successfully',
+            'category' => $category
+        ], 201);
+    }
+
+    public function destroy($category_id)
+    {
+        $category = Category::findOrFail($category_id);
+        
+        $category->delete();
+
+        return response()->json([
+            'message' => 'category deleted successfully'
         ], 200);
     }
 }
