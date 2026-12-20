@@ -31,7 +31,6 @@ class WalletController extends Controller
 
         DB::transaction(function () use ($user, $validated) {
             $user->wallet()->firstOrCreate([], [
-                'pay_method' => 'cash',
                 'balance'    => 0,
             ]);
 

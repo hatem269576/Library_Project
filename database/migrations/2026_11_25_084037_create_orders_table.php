@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id();
             $table->foreignId('user_id')->constrained('users', 'id');
             $table->string('location');
-            $table->enum('pay_method', ['cash', 'card', 'e_wallet'])->default('cash');
             $table->enum('borrowing_status', ['preparing', 'sent', 'received'])->default('preparing');
             $table->enum('payment_status', ['paid', 'pending'])->default('pending');
             $table->decimal('total_price', 10, 2);

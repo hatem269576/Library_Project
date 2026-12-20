@@ -25,7 +25,6 @@ class AuthController extends Controller
         ]);
         $user->cart()->create();
         $user->wallet()->create([
-            'pay_method' => $request->pay_method ?? 'cash',
             'balance'    => 0,
         ]);
 

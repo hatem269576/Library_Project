@@ -151,16 +151,6 @@
         tbody tr:last-child td { border-bottom: none; }
         tbody tr:hover { background-color: #f8fafc; }
 
-        .method-badge {
-            display: inline-block;
-            background-color: #eff6ff;
-            color: #1d4ed8;
-            font-size: 12px;
-            font-weight: 600;
-            padding: 4px 10px;
-            border-radius: 999px;
-            text-transform: uppercase;
-        }
         .balance-badge {
             display: inline-block;
             background-color: #dcfce7;
@@ -288,7 +278,6 @@
                                     <th>User Name</th>
                                     <th>Phone</th>
                                     <th>Location</th>
-                                    <th>Pay Method</th>
                                     <th>Balance</th>
                                     <th>Deposit Money</th>
                                 </tr>
@@ -300,11 +289,6 @@
                                         <td><strong>{{ $user->name }}</strong></td>
                                         <td>{{ $user->phone }}</td>
                                         <td>{{ $user->location }}</td>
-                                        <td>
-                                            <span class="method-badge">
-                                                {{ $user->wallet?->pay_method ?? 'cash' }}
-                                            </span>
-                                        </td>
                                         <td>
                                             <span class="balance-badge">
                                                 ${{ number_format((float) ($user->wallet?->balance ?? 0), 2) }}

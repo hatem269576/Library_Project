@@ -30,7 +30,6 @@ class OrderController extends Controller
     {
         $validated = $request->validate([
             'location'   => 'nullable|string|max:255',
-            'pay_method' => 'nullable|in:cash,card,e_wallet',
         ]);
 
         /** @var User $user */
@@ -44,9 +43,8 @@ class OrderController extends Controller
         }
 
         $location = $validated['location'] ?? $user->location;
-        $payMethod = $validated['pay_method'] ?? ($user->wallet?->pay_method ?? 'cash');
 
-        $order = DB::transaction(function () use ($user, $cart, $location, $payMethod) {
+        $order = DB::transaction(function () use ($user, $cart, $location) {
             $order_books = $cart->books()->lockForUpdate()->get();
 
             if ($order_books->isEmpty()) {
@@ -81,29 +79,12 @@ class OrderController extends Controller
                 $total_price += $book->price * $book->pivot->quantity;
             }
 
-            $paymentStatus = 'pending';
-
-            if ($payMethod !== 'cash') {
-                /** @var \App\Models\User $user */
-                $wallet = $user->wallet()->lockForUpdate()->first();
-
-                if (!$wallet || $wallet->balance < $total_price) {
-                    throw ValidationException::withMessages([
-                        'balance' => 'Insufficient wallet balance.',
-                    ]);
-                }
-
-                $wallet->decrement('balance', $total_price);
-                $paymentStatus = 'paid';
-            }
-
             $order = Order::create([
                 'user_id'          => $user->id,
                 'location'         => $location,
-                'pay_method'       => $payMethod,
                 'total_price'      => $total_price,
                 'borrowing_status' => 'preparing',
-                'payment_status'   => $paymentStatus,
+                'payment_status'   => 'pending',
             ]);
 
             foreach ($order_books as $book) {
