@@ -25,7 +25,7 @@ class RegisterRequest extends FormRequest
     {
         return [
             'name' => 'required|string|max:50',
-            'phone' => 'required|unique:users,phone|string|max:20',
+            'phone' => 'required|string|regex:/^09\d{8}$/|unique:users,phone',
             'email' => 'nullable|email|max:255|unique:profiles,email',
             'password' => 'required|string|min:8|confirmed',
             'location' => 'required|string|max:255',
